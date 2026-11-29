@@ -1,0 +1,25 @@
+# Local database only. Matches the hosting server (MariaDB 11.8).
+# Start with: docker compose up -d
+name: elvora-laravel
+
+services:
+  mariadb:
+    image: mariadb:11.8
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: elvora_lunar
+      MARIADB_USER: elvora
+      MARIADB_PASSWORD: elvora
+      MARIADB_ROOT_PASSWORD: elvora_root
+    ports:
+      - "3307:3306"
+    volumes:
+      - mariadb-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  mariadb-data:

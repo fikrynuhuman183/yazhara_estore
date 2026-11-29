@@ -1,0 +1,563 @@
+[
+  {
+    "id": "9pm-night-out",
+    "name": "9PM Night Out",
+    "brand": "Afnan",
+    "concentration": "Extrait de Parfum",
+    "gender": "Unisex",
+    "collection": "Afnan",
+    "sizes": [
+      {
+        "label": "100ml",
+        "price": 17800
+      }
+    ],
+    "accords": [
+      "Fruity",
+      "Sweet",
+      "Woody",
+      "Boozy",
+      "Warm Spicy"
+    ],
+    "topNotes": [
+      "Dragon Fruit",
+      "Apple",
+      "Cognac",
+      "Bergamot",
+      "Lavender"
+    ],
+    "heartNotes": [
+      "Cardamom",
+      "Cedar",
+      "Mahonial",
+      "Suede",
+      "Toffee"
+    ],
+    "baseNotes": [
+      "Tonka Bean",
+      "Akigalawood",
+      "Ambrofix",
+      "Patchouli"
+    ],
+    "description": "An extrait de parfum in Afnan's 9PM line, released in 2026 in a textured black bottle. Dragon fruit, apple and cognac open over lavender, then toffee, suede and cardamom lead into a woody tonka and patchouli base. A sweet, boozy evening scent."
+  },
+  {
+    "id": "9pm-rebel",
+    "name": "9PM Rebel",
+    "brand": "Afnan",
+    "concentration": "Eau de Parfum",
+    "gender": "Unisex",
+    "collection": "Afnan",
+    "sizes": [
+      {
+        "label": "100ml",
+        "price": 14500
+      }
+    ],
+    "accords": [
+      "Fruity",
+      "Sweet",
+      "Woody",
+      "Fresh"
+    ],
+    "topNotes": [
+      "Pineapple",
+      "Granny Smith Apple",
+      "Mandarin Orange"
+    ],
+    "heartNotes": [
+      "Vanilla",
+      "Cedarwood",
+      "Oakmoss"
+    ],
+    "baseNotes": [
+      "Ambergris",
+      "Dry Woods",
+      "Musk",
+      "Caramel"
+    ],
+    "description": "A 2024 fruity take on the 9PM line in a deep red bottle. Pineapple, green apple and mandarin give a juicy opening that settles onto vanilla, cedar and caramel with a musky ambergris base."
+  },
+  {
+    "id": "supremacy-collectors-edition",
+    "name": "Supremacy Collector's Edition",
+    "brand": "Afnan",
+    "concentration": "Eau de Parfum",
+    "gender": "Men",
+    "collection": "Afnan",
+    "sizes": [
+      {
+        "label": "100ml",
+        "price": 19400
+      }
+    ],
+    "accords": [
+      "Fruity",
+      "Fresh",
+      "Citrus",
+      "Woody",
+      "Mossy"
+    ],
+    "topNotes": [
+      "Pineapple",
+      "Apple",
+      "Bergamot",
+      "White Flowers"
+    ],
+    "heartNotes": [
+      "Birch",
+      "Amber",
+      "Orange Blossom"
+    ],
+    "baseNotes": [
+      "Ambergris",
+      "Musk",
+      "Oakmoss"
+    ],
+    "description": "A 2024 men's eau de parfum in the Supremacy range, presented in a speckled grey stone-effect bottle. Pineapple and bergamot open bright, a lightly smoky birch heart follows, and oakmoss, musk and ambergris give a fresh, mossy finish."
+  },
+  {
+    "id": "lynked-freedom",
+    "name": "Lynked Freedom",
+    "brand": "Afnan",
+    "concentration": "Eau de Parfum",
+    "gender": "Men",
+    "collection": "Afnan",
+    "sizes": [
+      {
+        "label": "100ml",
+        "price": 17000
+      }
+    ],
+    "accords": [
+      "Aromatic",
+      "Citrus",
+      "Sweet",
+      "Spicy"
+    ],
+    "topNotes": [
+      "Bergamot",
+      "Grapefruit",
+      "Sage"
+    ],
+    "heartNotes": [
+      "Cardamom",
+      "Juniper Berry",
+      "Lavender"
+    ],
+    "baseNotes": [
+      "Caramel",
+      "Oriental Notes",
+      "Vetiver"
+    ],
+    "description": "The men's fragrance in Afnan's Lynked pair, released in 2025 in a clear bottle with a chain-link cap. Citrus and sage open fresh, lavender and cardamom form an aromatic heart, and caramel with vetiver gives a sweet, woody base."
+  },
+  {
+    "id": "hawas-ice",
+    "name": "Hawas Ice",
+    "brand": "Rasasi",
+    "concentration": "Eau de Parfum",
+    "gender": "Men",
+    "collection": "Rasasi",
+    "sizes": [
+      {
+        "label": "100ml",
+        "price": 9500
+      }
+    ],
+    "accords": [
+      "Fresh",
+      "Fruity",
+      "Aquatic",
+      "Sweet"
+    ],
+    "topNotes": [
+      "Apple",
+      "Bergamot",
+      "Lemon",
+      "Star Anise"
+    ],
+    "heartNotes": [
+      "Marine Notes",
+      "Plum",
+      "Orange Blossom",
+      "Cardamom"
+    ],
+    "baseNotes": [
+      "Musk",
+      "Amber",
+      "Moss",
+      "Driftwood"
+    ],
+    "description": "A 2023 flanker of Rasasi's Hawas for Him, designed as a cooler, icier version of the original. Crisp apple and citrus lead into a marine, plum and cardamom heart over musk, amber and driftwood."
+  },
+  {
+    "id": "hawas-diva",
+    "name": "Hawas Diva",
+    "brand": "Rasasi",
+    "concentration": "Eau de Parfum",
+    "gender": "Women",
+    "collection": "Rasasi",
+    "sizes": [
+      {
+        "label": "100ml",
+        "price": 10000
+      }
+    ],
+    "accords": [
+      "Fruity",
+      "Sweet",
+      "Rose",
+      "Vanilla",
+      "Powdery"
+    ],
+    "topNotes": [
+      "Red Fruits",
+      "Lychee",
+      "Rhubarb"
+    ],
+    "heartNotes": [
+      "Rose",
+      "Frankincense",
+      "Cedar"
+    ],
+    "baseNotes": [
+      "Vanilla",
+      "Ambergris",
+      "Musk"
+    ],
+    "description": "A women's addition to the Hawas line, released in 2025 in a magenta Hawas bottle. Red fruits, lychee and rhubarb open sweet and juicy, rose and frankincense form the heart, and vanilla, musk and ambergris give a soft finish."
+  },
+  {
+    "id": "hawas-fire",
+    "name": "Hawas Fire",
+    "brand": "Rasasi",
+    "concentration": "Eau de Parfum",
+    "gender": "Men",
+    "collection": "Rasasi",
+    "sizes": [
+      {
+        "label": "100ml",
+        "price": 11500
+      }
+    ],
+    "accords": [
+      "Aromatic",
+      "Aquatic",
+      "Amber",
+      "Mineral"
+    ],
+    "topNotes": [
+      "Clary Sage"
+    ],
+    "heartNotes": [
+      "Jasmine",
+      "Marine Notes"
+    ],
+    "baseNotes": [
+      "Amber",
+      "Ambergris",
+      "Mineral Notes"
+    ],
+    "description": "A 2025 Hawas for Him flanker in a red-to-black gradient bottle. Herbal clary sage opens over a jasmine and marine heart, drying down to warm amber and ambergris with a mineral edge."
+  },
+  {
+    "id": "hawas-chrome",
+    "name": "Hawas Chrome",
+    "brand": "Rasasi",
+    "concentration": "Eau de Parfum",
+    "gender": "Men",
+    "collection": "Rasasi",
+    "sizes": [
+      {
+        "label": "100ml",
+        "price": 10400
+      }
+    ],
+    "accords": [
+      "Fruity",
+      "Tropical",
+      "Sweet",
+      "Amber"
+    ],
+    "topNotes": [
+      "Yellow Fruits",
+      "Peach",
+      "Orange"
+    ],
+    "heartNotes": [
+      "Water Fruits",
+      "Mango",
+      "Passion Fruit"
+    ],
+    "baseNotes": [
+      "Amber",
+      "Vanilla",
+      "Musk"
+    ],
+    "description": "A 2026 Hawas for Him flanker in a silver chrome-finish bottle. Peach and orange open into a juicy mango and passion fruit heart, resting on a base of amber, vanilla and musk."
+  },
+  {
+    "id": "rayhaan-lion",
+    "name": "Lion",
+    "brand": "Rayhaan",
+    "concentration": "Eau de Parfum",
+    "gender": "Men",
+    "collection": "Rayhaan",
+    "sizes": [
+      {
+        "label": "100ml",
+        "price": 7400
+      }
+    ],
+    "accords": [
+      "Warm Spicy",
+      "Sweet",
+      "Aromatic",
+      "Vanilla"
+    ],
+    "topNotes": [
+      "Pear",
+      "Lavender",
+      "Mint",
+      "Bergamot"
+    ],
+    "heartNotes": [
+      "Cinnamon",
+      "Clary Sage",
+      "Cumin"
+    ],
+    "baseNotes": [
+      "Vanilla",
+      "Amber",
+      "Cedar",
+      "Patchouli"
+    ],
+    "description": "A 2024 men's eau de parfum from Rayhaan in a black bottle with a gold lion emblem. Pear, lavender and mint open fresh before a cinnamon and cumin heart, settling onto vanilla, amber and cedar. Often compared to sweet lavender-vanilla designer scents."
+  },
+  {
+    "id": "rayhaan-azul",
+    "name": "Azul",
+    "brand": "Rayhaan",
+    "concentration": "Eau de Parfum",
+    "gender": "Men",
+    "collection": "Rayhaan",
+    "sizes": [
+      {
+        "label": "100ml",
+        "price": 7800
+      }
+    ],
+    "accords": [
+      "Citrus",
+      "Fresh",
+      "Aquatic",
+      "Woody"
+    ],
+    "topNotes": [
+      "Bergamot",
+      "Lemon"
+    ],
+    "heartNotes": [
+      "Grapefruit Blossom"
+    ],
+    "baseNotes": [
+      "Sandalwood",
+      "Calone"
+    ],
+    "description": "A fresh men's eau de parfum from Rayhaan in a white lattice-patterned bottle over blue juice. Lemon and bergamot lead into grapefruit blossom, with an aquatic calone and sandalwood base."
+  },
+  {
+    "id": "khamrah",
+    "name": "Khamrah",
+    "brand": "Lattafa",
+    "concentration": "Eau de Parfum",
+    "gender": "Unisex",
+    "collection": "Lattafa",
+    "sizes": [
+      {
+        "label": "100ml",
+        "price": 11800
+      }
+    ],
+    "accords": [
+      "Sweet",
+      "Warm Spicy",
+      "Amber",
+      "Vanilla",
+      "Fruity"
+    ],
+    "topNotes": [
+      "Cinnamon",
+      "Nutmeg",
+      "Bergamot"
+    ],
+    "heartNotes": [
+      "Dates",
+      "Praline",
+      "Tuberose",
+      "Mahonial"
+    ],
+    "baseNotes": [
+      "Vanilla",
+      "Tonka Bean",
+      "Amberwood",
+      "Myrrh",
+      "Benzoin",
+      "Akigalawood"
+    ],
+    "description": "Lattafa's 2022 best-seller, a warm spicy-sweet oriental. Cinnamon and nutmeg open over bergamot, dates and praline give a rich heart, and vanilla, tonka, myrrh and benzoin leave a deep resinous trail. Best suited to cooler evenings."
+  },
+  {
+    "id": "asad-bourbon",
+    "name": "Asad Bourbon",
+    "brand": "Lattafa",
+    "concentration": "Eau de Parfum",
+    "gender": "Men",
+    "collection": "Lattafa",
+    "sizes": [
+      {
+        "label": "100ml",
+        "price": 9500
+      }
+    ],
+    "accords": [
+      "Sweet",
+      "Warm Spicy",
+      "Vanilla",
+      "Cacao",
+      "Amber"
+    ],
+    "topNotes": [
+      "Pink Pepper",
+      "Lavender",
+      "Mirabelle Plum"
+    ],
+    "heartNotes": [
+      "Cacao",
+      "Davana",
+      "Nutmeg"
+    ],
+    "baseNotes": [
+      "Bourbon Vanilla",
+      "Vetiver",
+      "Amber"
+    ],
+    "description": "A 2025 flanker of Lattafa's Asad in a brown bottle. Pink pepper, lavender and mirabelle plum open into a cacao and nutmeg heart, finishing on bourbon vanilla, amber and vetiver. A sweet, spicy cold-weather scent."
+  },
+  {
+    "id": "freeze-in-flames",
+    "name": "Freeze in Flames",
+    "brand": "Riiffs",
+    "concentration": "Extrait de Parfum",
+    "gender": "Unisex",
+    "collection": "Riiffs",
+    "sizes": [
+      {
+        "label": "100ml",
+        "price": 13300
+      }
+    ],
+    "accords": [
+      "Fruity",
+      "Fresh",
+      "Aromatic",
+      "Minty"
+    ],
+    "topNotes": [
+      "Raspberry",
+      "Spearmint",
+      "Red Apple",
+      "Bergamot",
+      "Passion Fruit"
+    ],
+    "heartNotes": [
+      "Lavender",
+      "Tea",
+      "Sage"
+    ],
+    "baseNotes": [
+      "Musk",
+      "Cedarwood"
+    ],
+    "description": "An extrait de parfum from Riiffs built on a hot-and-cold contrast, a follow-up to the brand's Freeze. Raspberry, apple and spearmint open cool and fruity, lavender, tea and sage form the heart, and musk with cedarwood gives a clean base."
+  },
+  {
+    "id": "liquid-brun",
+    "name": "Liquid Brun",
+    "brand": "French Avenue",
+    "concentration": "Eau de Parfum",
+    "gender": "Men",
+    "collection": "French Avenue",
+    "sizes": [
+      {
+        "label": "100ml",
+        "price": 13300
+      }
+    ],
+    "accords": [
+      "Sweet",
+      "Warm Spicy",
+      "Vanilla",
+      "Amber",
+      "Woody"
+    ],
+    "topNotes": [
+      "Cinnamon",
+      "Orange Blossom",
+      "Cardamom",
+      "Bergamot"
+    ],
+    "heartNotes": [
+      "Bourbon Vanilla",
+      "Elemi"
+    ],
+    "baseNotes": [
+      "Praline",
+      "Ambroxan",
+      "Musk",
+      "Guaiac Wood"
+    ],
+    "description": "A 2024 eau de parfum from French Avenue, a Fragrance World house. Cinnamon and cardamom open with bergamot and orange blossom, a creamy bourbon vanilla and elemi heart follows, and praline, ambroxan and guaiac wood finish it warm and sweet."
+  },
+  {
+    "id": "vulcan-feu",
+    "name": "Vulcan Feu",
+    "brand": "French Avenue",
+    "concentration": "Eau de Parfum",
+    "gender": "Unisex",
+    "collection": "French Avenue",
+    "sizes": [
+      {
+        "label": "100ml",
+        "price": 13400
+      }
+    ],
+    "accords": [
+      "Fruity",
+      "Tropical",
+      "Sweet",
+      "Warm Spicy"
+    ],
+    "topNotes": [
+      "Mango",
+      "Lemon",
+      "Ginger",
+      "Rhubarb",
+      "Red Fruits"
+    ],
+    "heartNotes": [
+      "Jasmine",
+      "Pink Pepper",
+      "Praline",
+      "Violet"
+    ],
+    "baseNotes": [
+      "Tonka Bean",
+      "Cedarwood",
+      "Ambergris",
+      "Moss"
+    ],
+    "description": "A 2025 unisex eau de parfum from French Avenue in a turquoise bottle with a serpent collar. Juicy mango, lemon and ginger open bright and tangy, with a floral-spiced heart and a warm tonka and cedar base. Widely compared to a well-known niche mango fragrance."
+  }
+]

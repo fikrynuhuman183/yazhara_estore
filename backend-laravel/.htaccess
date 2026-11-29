@@ -1,0 +1,7 @@
+# Shared hosting: the whole project is uploaded to public_html, and every
+# request is sent into public/ (same setup as the POS).
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
