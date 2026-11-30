@@ -8,6 +8,12 @@ variants, prices, carts, orders, customers) and its Filament 4 admin panel at
 
 - **Admin** (`/lunar`): Lunar's product, order, customer and discount screens,
   plus Yazhara's additions:
+  - **Catalog > Purchases**: record bottles bought (size, quantity, cost per
+    bottle, date). Each purchase adds to that size's stock and sets its
+    purchase price to the latest purchase; deleting one takes the stock back.
+  - On each product, **Stock**: availability (**Available** follows stock:
+    in stock above zero, pre-order at zero or below; **Pre-order** and
+    **Out of stock** override it) and the purchase price of each size.
   - **Customers**: a Mobile column, searchable, and **Download CSV** (every
     customer's name, mobile, email and address; opens in Excel).
   - On each product: **Fragrance** (brand, top/heart/base notes, accords,
@@ -33,19 +39,20 @@ variants, prices, carts, orders, customers) and its Filament 4 admin panel at
   delivery order for the signed-in customer (bank transfer is arranged on
   WhatsApp and online payment is not available yet, so neither creates an
   order here). Each order:
-  - checks stock and takes the items out of stock
+  - refuses items set to **Out of stock** and takes the rest out of stock;
+    pre-orders take stock below zero, so the shortfall is what is owed
   - adds delivery, anywhere in Sri Lanka: LKR 200 on the customer's first
     order, LKR 400 after that; cancelled orders don't count
-    (`app/Support/DeliveryCharge.php`; keep in step with `POLICY` in the
-    storefront's `src/lib/business.js`)
-  - gets an invoice number such as `ELV-000123` (the Lunar order reference)
+    (`app/Support/DeliveryCharge.php`; keep in step with `deliveryFee` in the
+    storefront's `src/format.js`)
+  - gets an invoice number such as `YAZ-000123` (the Lunar order reference)
   - texts the customer the invoice number, items and total
 
   In the admin, new orders are under **Orders** with the status **New (Cash
   on Delivery)**. Open one and use **Update status** to mark it
   **Dispatched**, then **Completed (Paid)** once the cash is collected, or
-  **Cancelled**. **Download PDF** gives a printable invoice. Cancelling does
-  not put the items back in stock; adjust the stock on the product.
+  **Cancelled**. **Download PDF** gives a printable invoice. Cancelling puts
+  the items back in stock, and un-cancelling takes them again.
 - **Authenticity codes** (`app/Support/AuthenticityCodes.php`): the serial
   numbers printed on genuine products. `POST /api/authenticity` checks one
   for the storefront's Check Authenticity page (10 checks a minute per
@@ -65,21 +72,23 @@ variants, prices, carts, orders, customers) and its Filament 4 admin panel at
   the Size option, LKR and the product types **Perfume** and **Combo**. The storefront
   matches these type names, so don't rename them.
 
-Code: `app/Models` (FragranceProfile, ComboItem),
+Code: `app/Models` (FragranceProfile, ComboItem, StockPurchase),
+`app/Support/Availability.php` (in stock, pre-order, out of stock),
 `app/Filament` (admin), `app/Support/Catalog.php` (API shapes),
 `app/Support/CustomerAccounts.php` and `OneTimeCode.php` (accounts),
 `database/seeders`. Tests: `php artisan test` (uses the `yazhara_lunar_test`
-database in the Docker MariaDB).
+database in the Docker MariaDB; create it once with
+`docker compose exec mariadb mariadb -uroot -pelvora_root -e "CREATE DATABASE yazhara_lunar_test; GRANT ALL ON yazhara_lunar_test.* TO 'yazhara'@'%'"`).
 
 ## Requirements
 
-It needs only PHP and MySQL/MariaDB, so it is hosted the same way as the POS:
+It needs only PHP and MySQL/MariaDB:
 no Node, Redis, queue worker or build step on the server. The admin panel's
 CSS/JS are already published into `public/` and committed.
 
 - PHP 8.3+ with `bcmath`, `exif`, `intl`, `gd`, `zip`, `pdo_mysql`
 - Composer 2
-- MariaDB 10.11+/11.x or MySQL 8 (hosting runs MariaDB 11.8)
+- MariaDB 10.11+/11.x or MySQL 8
 
 ## Local setup
 
@@ -99,88 +108,55 @@ php artisan storage:link
 php artisan serve             # http://localhost:8000/lunar
 ```
 
-## Hosting (Hostinger shared hosting, like the POS)
+## Hosting
 
-1. **PHP**: in hPanel, set PHP to 8.3 or newer and make sure `intl`, `bcmath`,
-   `exif`, `gd` and `zip` are enabled.
+Any cPanel-style shared host with PHP 8.3 and MySQL/MariaDB works. Point a
+subdomain's document root at `backend-laravel/public`, then:
 
-   SSH may still use an older PHP. If `php -v` shows below 8.3 after you log
-   back in, point `php` and `composer` at the 8.3 binary (find it with
-   `ls -d /opt/alt/php8*/usr/bin/php`) and keep that for future logins:
+```bash
+composer install --no-dev --optimize-autoloader
+cp .env.example .env          # then edit it, see below
+php artisan key:generate --force
+php artisan migrate --force
+php artisan lunar:install
+php artisan db:seed --force
+php artisan storage:link
+php artisan optimize
+```
 
-   ```bash
-   echo 'alias php=/opt/alt/php83/usr/bin/php' >> ~/.bashrc
-   echo "alias composer=\"/opt/alt/php83/usr/bin/php $(which composer)\"" >> ~/.bashrc
-   source ~/.bashrc
-   php -v   # should now say 8.3
-   ```
-2. **Database**: create a MySQL database and user in hPanel.
-3. **Files**: point `backend.elvoraperfume.com` at a folder and upload this
-   project into it (skip `vendor/`, `node_modules/`, `.env`). The root
-   `.htaccess` sends every request into `public/`.
-4. **Dependencies** (SSH): `composer install --no-dev --optimize-autoloader`.
-   Without SSH, run that locally and upload `vendor/` too.
+Production `.env` changes:
 
-   If it stops with "The Process class relies on proc_open, which is not
-   available on your PHP installation", the packages are installed; only
-   Composer's last step failed. That PHP blocks `proc_open`, which only
-   Composer needs (the website and SMS don't). Either turn it back on for
-   that one command:
+```
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://api.example.com          # image URLs are built from this
+DB_HOST=localhost
+DB_PORT=3306
+DB_DATABASE=<database>
+DB_USERNAME=<user>
+DB_PASSWORD=<password>
+CORS_ALLOWED_ORIGINS=https://example.com,https://www.example.com
 
-   ```bash
-   php -d disable_functions= $(which composer) install --no-dev --optimize-autoloader
-   ```
+# Customer sign-in cookies, shared with the storefront's domain
+SESSION_DOMAIN=.example.com
+SESSION_SECURE_COOKIE=true
+SANCTUM_STATEFUL_DOMAINS=example.com,www.example.com
 
-   or, if that shows the same error, skip that step and run its parts
-   yourself:
+# Admin panel address: pick your own hard-to-guess value
+ADMIN_PATH=<secret-path>
 
-   ```bash
-   composer install --no-dev --optimize-autoloader --no-scripts
-   php artisan optimize:clear
-   php artisan package:discover
-   ```
-5. **`.env`**: copy `.env.example` to `.env` and change:
+# Dialog eSMS: the account login and the approved mask
+SMS_DRIVER=esms
+ESMS_USERNAME=<eSMS username>
+ESMS_PASSWORD=<eSMS password>
+ESMS_SOURCE_ADDRESS=<mask>
+ESMS_PAYMENT_METHOD=0
+```
 
-   ```
-   APP_ENV=production
-   APP_DEBUG=false
-   APP_URL=https://backend.elvoraperfume.com   # image URLs are built from this
-   DB_HOST=localhost
-   DB_PORT=3306
-   DB_DATABASE=<hPanel database>
-   DB_USERNAME=<hPanel user>
-   DB_PASSWORD=<hPanel password>
-   CORS_ALLOWED_ORIGINS=https://elvoraperfume.com,https://www.elvoraperfume.com
+If SSH's `php -v` is older than 8.3, call the 8.3 binary directly (on
+CloudLinux hosts `/opt/alt/php83/usr/bin/php`). If Composer fails with
+"proc_open ... not available", run it with `--no-scripts`, then
+`php artisan package:discover`.
 
-   # Customer sign-in cookies, shared with the storefront's domain
-   SESSION_DOMAIN=.elvoraperfume.com
-   SESSION_SECURE_COOKIE=true
-   SANCTUM_STATEFUL_DOMAINS=elvoraperfume.com,www.elvoraperfume.com
-
-   # Admin panel address: pick your own hard-to-guess value
-   ADMIN_PATH=<secret-path>
-
-   # Dialog eSMS: the account login and the approved mask
-   SMS_DRIVER=esms
-   ESMS_USERNAME=<eSMS username>
-   ESMS_PASSWORD=<eSMS password>
-   ESMS_SOURCE_ADDRESS=<mask>
-   ESMS_PAYMENT_METHOD=0
-   ```
-
-6. **Setup** (SSH, in the project folder):
-
-   ```bash
-   php artisan key:generate
-   php artisan migrate --force
-   php artisan lunar:install
-   php artisan db:seed --force
-   php artisan storage:link
-   php artisan optimize
-   ```
-
-7. Open `https://backend.elvoraperfume.com/<ADMIN_PATH>` and log in.
-
-After each update: upload the changes, then run `composer install --no-dev`
-(or the `proc_open` workaround in step 4), `php artisan migrate --force` and
-`php artisan optimize`.
+After each update: `git pull`, `composer install --no-dev --optimize-autoloader`,
+`php artisan migrate --force` and `php artisan optimize`.

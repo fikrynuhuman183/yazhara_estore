@@ -1,5 +1,6 @@
 # Local database only. Matches the hosting server (MariaDB 11.8).
 # Start with: docker compose up -d
+# The old project name is kept so the existing local database volume is reused.
 name: elvora-laravel
 
 services:
@@ -7,9 +8,9 @@ services:
     image: mariadb:11.8
     restart: unless-stopped
     environment:
-      MARIADB_DATABASE: elvora_lunar
-      MARIADB_USER: elvora
-      MARIADB_PASSWORD: elvora
+      MARIADB_DATABASE: yazhara_lunar
+      MARIADB_USER: yazhara
+      MARIADB_PASSWORD: yazhara
       MARIADB_ROOT_PASSWORD: elvora_root
     ports:
       - "3307:3306"
